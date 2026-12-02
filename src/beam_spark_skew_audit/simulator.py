@@ -105,7 +105,9 @@ def simulate_stage(
     bytes_per_row = 240.0
 
     # Extra salt fan-out overhead: broadcast/explode + two-stage re-aggregation penalty.
-    salt_fanout_multiplier = 1.0 + 0.018 * math.log2(max(1, salt_factor)) + 0.004 * (salt_factor - 1)
+    salt_fanout_multiplier = (
+        1.0 + 0.018 * math.log2(max(1, salt_factor)) + 0.004 * (salt_factor - 1)
+    )
     two_stage_agg_sec = 0.45 * (salt_factor - 1) if salt_factor > 1 else 0.0
 
     tasks: list[PartitionTask] = []
