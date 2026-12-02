@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "pipeline": {
+    "daily_records": 5000000,
+    "num_partitions": 64,
+    "base_workers": 16,
+    "hot_key_share": 0.42,
+    "salt_factor": 16,
+    "sink_quota_rows_per_sec": 35000
+  },
+  "gates": {
+    "max_straggler_ratio": 2.5,
+    "max_idle_worker_pct": 35.0
+  }
+}

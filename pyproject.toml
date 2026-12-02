@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beam-spark-skew-audit"
+version = "1.0.0"
+description = "Stage-level hot-key skew vs sink-throttling auditor for PySpark and Apache Beam pipelines"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "Deepika Naidu Vikkurthi", email = "deepika.naiduv@mycvcareer.com"}]
+dependencies = []
+
+[project.optional-dependencies]
+spark = ["pyspark>=3.5"]
+beam = ["apache-beam>=2.54"]
+
+[project.scripts]
+beam-spark-skew-audit = "beam_spark_skew_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
