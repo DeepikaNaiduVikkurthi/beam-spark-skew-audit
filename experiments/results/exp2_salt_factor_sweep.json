@@ -1,0 +1,83 @@
+{
+  "experiment": "exp2_salt_factor_sweep",
+  "seed": 42,
+  "sweep": [
+    {
+      "salt_factor": 1,
+      "wall_clock_sec": 355.32,
+      "straggler_ratio": 48.15,
+      "partition_gini": 0.4351,
+      "worker_hours": 1.5792,
+      "shuffle_gb": 1.118,
+      "gate_passed": false
+    },
+    {
+      "salt_factor": 2,
+      "wall_clock_sec": 182.96,
+      "straggler_ratio": 23.22,
+      "partition_gini": 0.4279,
+      "worker_hours": 0.8132,
+      "shuffle_gb": 1.142,
+      "gate_passed": false
+    },
+    {
+      "salt_factor": 4,
+      "wall_clock_sec": 97.06,
+      "straggler_ratio": 10.95,
+      "partition_gini": 0.4141,
+      "worker_hours": 0.4314,
+      "shuffle_gb": 1.171,
+      "gate_passed": false
+    },
+    {
+      "salt_factor": 8,
+      "wall_clock_sec": 65.07,
+      "straggler_ratio": 5.15,
+      "partition_gini": 0.3844,
+      "worker_hours": 0.2892,
+      "shuffle_gb": 1.209,
+      "gate_passed": false
+    },
+    {
+      "salt_factor": 16,
+      "wall_clock_sec": 79.58,
+      "straggler_ratio": 2.59,
+      "partition_gini": 0.3287,
+      "worker_hours": 0.3537,
+      "shuffle_gb": 1.265,
+      "gate_passed": false
+    },
+    {
+      "salt_factor": 32,
+      "wall_clock_sec": 109.41,
+      "straggler_ratio": 1.26,
+      "partition_gini": 0.2207,
+      "worker_hours": 0.4863,
+      "shuffle_gb": 1.357,
+      "gate_passed": true
+    },
+    {
+      "salt_factor": 48,
+      "wall_clock_sec": 140.31,
+      "straggler_ratio": 1.06,
+      "partition_gini": 0.1169,
+      "worker_hours": 0.6236,
+      "shuffle_gb": 1.44,
+      "gate_passed": true
+    },
+    {
+      "salt_factor": 64,
+      "wall_clock_sec": 169.18,
+      "straggler_ratio": 1.05,
+      "partition_gini": 0.0222,
+      "worker_hours": 0.7519,
+      "shuffle_gb": 1.52,
+      "gate_passed": true
+    }
+  ],
+  "optimal_salt_factor": 8,
+  "optimal_wall_clock_sec": 65.07,
+  "oversalt_64_wall_clock_sec": 169.18,
+  "oversalt_64_shuffle_gb": 1.52,
+  "oversalt_penalty_sec": 104.11
+}

@@ -1,0 +1,8 @@
+{
+  "experiment": "exp3_bottleneck_attribution",
+  "total_runs": 24,
+  "stage_auditor_correct": 24,
+  "stage_auditor_accuracy_pct": 100.0,
+  "naive_wall_clock_correct": 16,
+  "naive_wall_clock_accuracy_pct": 66.67
+}

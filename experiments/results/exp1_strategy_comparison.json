@@ -1,0 +1,66 @@
+{
+  "experiment": "exp1_strategy_comparison",
+  "seed": 42,
+  "daily_records": 5000000,
+  "strategies": {
+    "unpartitioned_skewed": {
+      "workers": 16,
+      "wall_clock_sec": 355.32,
+      "straggler_ratio": 48.15,
+      "partition_gini": 0.4351,
+      "worker_hours": 1.5792,
+      "idle_worker_pct": 85.66,
+      "sink_wait_fraction": 0.0653,
+      "shuffle_gb": 1.118,
+      "diagnosed_bottleneck": "hot_key_skew",
+      "gate_passed": false
+    },
+    "scale_2x_workers": {
+      "workers": 32,
+      "wall_clock_sec": 355.32,
+      "straggler_ratio": 48.15,
+      "partition_gini": 0.4351,
+      "worker_hours": 3.1584,
+      "idle_worker_pct": 92.83,
+      "sink_wait_fraction": 0.0653,
+      "shuffle_gb": 1.118,
+      "diagnosed_bottleneck": "hot_key_skew",
+      "gate_passed": false
+    },
+    "salted_repartition": {
+      "workers": 16,
+      "wall_clock_sec": 109.41,
+      "straggler_ratio": 1.26,
+      "partition_gini": 0.2207,
+      "worker_hours": 0.4863,
+      "idle_worker_pct": 0.23,
+      "sink_wait_fraction": 0.0301,
+      "shuffle_gb": 1.357,
+      "diagnosed_bottleneck": "balanced",
+      "gate_passed": true
+    },
+    "sink_throttled_salted": {
+      "workers": 16,
+      "wall_clock_sec": 237.65,
+      "straggler_ratio": 1.38,
+      "partition_gini": 0.2207,
+      "worker_hours": 1.0562,
+      "idle_worker_pct": 0.22,
+      "sink_wait_fraction": 0.5535,
+      "shuffle_gb": 1.357,
+      "diagnosed_bottleneck": "sink_throttling",
+      "gate_passed": false
+    }
+  },
+  "scale_2x_speedup_pct": 0.0,
+  "scale_2x_cost_multiplier": 2.0,
+  "salt_speedup_pct": 69.21,
+  "salt_cost_reduction_pct": 69.21,
+  "sink_throttled_slowdown_vs_salted_x": 2.17,
+  "strategy_order": [
+    "unpartitioned_skewed",
+    "scale_2x_workers",
+    "salted_repartition",
+    "sink_throttled_salted"
+  ]
+}
