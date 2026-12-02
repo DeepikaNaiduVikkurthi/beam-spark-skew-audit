@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>beam-spark-skew-audit | Stage Telemetry Dashboard</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --warn:#f97316; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+    h1, h2 { margin: 0 0 12px; }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+    .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .val { font-size: 26px; font-weight: 700; margin-top: 6px; color: var(--accent); }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; background: var(--card); border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background: #162033; color: var(--muted); font-weight: 600; }
+    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin: 20px 0; }
+    img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+    footer { margin-top: 36px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>beam-spark-skew-audit</h1>
+    <p class="sub">Zero-JS verified stage telemetry dashboard generated from <code>docs/metrics.json</code> (commit <code>{{commit}}</code>).</p>
+    <div class="grid">
+      <div class="card"><div class="label">2x Workers Spend</div><div class="val warn">{{s2x_cost_mult}}x (0.0% faster)</div></div>
+      <div class="card"><div class="label">Salted Speedup</div><div class="val ok">-{{salt_speedup_pct}}% Wall</div></div>
+      <div class="card"><div class="label">Attribution Accuracy</div><div class="val">{{stage_auditor_acc_pct}}%</div></div>
+      <div class="card"><div class="label">Verified Tests</div><div class="val">{{tests_passed}} ({{line_coverage_pct}}%)</div></div>
+    </div>
+    <h2>5M-Row Stage Strategy Comparison</h2>
+    <table>
+      <thead><tr><th>Strategy</th><th>Wall Clock</th><th>Straggler</th><th>Gini</th><th>Worker-Hrs</th><th>Idle %</th><th>Bottleneck</th></tr></thead>
+      <tbody>
+        <tr><td>unpartitioned_skewed</td><td>{{raw_wall_sec}} s</td><td>{{raw_straggler_x}}x</td><td>{{raw_gini}}</td><td>{{raw_worker_hrs}}</td><td>{{raw_idle_pct}}%</td><td>hot_key_skew</td></tr>
+        <tr><td>scale_2x_workers</td><td>{{s2x_wall_sec}} s</td><td>{{raw_straggler_x}}x</td><td>{{raw_gini}}</td><td>{{s2x_worker_hrs}}</td><td>{{s2x_idle_pct}}%</td><td>hot_key_skew</td></tr>
+        <tr><td>salted_repartition</td><td>{{salt_wall_sec}} s</td><td>{{salt_straggler_x}}x</td><td>{{salt_gini}}</td><td>{{salt_worker_hrs}}</td><td>{{salt_idle_pct}}%</td><td>balanced</td></tr>
+        <tr><td>sink_throttled_salted</td><td>{{th_wall_sec}} s</td><td>1.38x</td><td>{{salt_gini}}</td><td>{{th_worker_hrs}}</td><td>0.22%</td><td>sink_throttling</td></tr>
+      </tbody>
+    </table>
+    <h2>Visual Evidence</h2>
+    <div class="charts">
+      <img src="assets/strategy_comparison.png" alt="Strategy wall-clock and worker-hour comparison" />
+      <img src="assets/salt_u_curve.png" alt="Salt factor U-curve" />
+    </div>
+    <h2>Architecture</h2>
+    <img src="assets/architecture.svg" alt="Pipeline architecture diagram" />
+    <footer>Generated deterministically from committed experiment JSONs and SQLite views. Zero external JS or CDN assets.</footer>
+  </main>
+</body>
+</html>

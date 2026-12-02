@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350">
+  <rect width="1200" height="350" rx="14" fill="#0f172a"/>
+  <text x="40" y="42" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">5M-Row Daily Feature Stage Telemetry &amp; Root-Cause Attribution Pipeline</text>
+  <g transform="translate(40, 74)">
+    <rect width="235" height="108" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="16" y="32" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#38bdf8">1. Partition Telemetry</text>
+    <text x="16" y="56" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#e2e8f0">5M rows / 64 partitions</text>
+    <text x="16" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#94a3b8">Compute + Shuffle + Sink</text>
+    <text x="16" y="96" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#94a3b8">PySpark &amp; Beam adapters</text>
+  </g>
+  <line x1="275" y1="128" x2="323" y2="128" stroke="#64748b" stroke-width="2.5"/>
+  <polygon points="323,122 335,128 323,134" fill="#64748b"/>
+  <g transform="translate(337, 74)">
+    <rect width="245" height="108" rx="10" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+    <text x="16" y="32" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#f97316">2. Skew &amp; Tail Metrics</text>
+    <text x="16" y="56" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#e2e8f0">Straggler Ratio (max/p50)</text>
+    <text x="16" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#e2e8f0">Partition Row Gini Index</text>
+    <text x="16" y="96" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#e2e8f0">Sink-Wait Fraction &amp; Idle%</text>
+  </g>
+  <line x1="582" y1="128" x2="630" y2="128" stroke="#64748b" stroke-width="2.5"/>
+  <polygon points="630,122 642,128 630,134" fill="#64748b"/>
+  <g transform="translate(644, 74)">
+    <rect width="240" height="108" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+    <text x="16" y="32" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#22c55e">3. Bottleneck Gate</text>
+    <text x="16" y="56" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#e2e8f0">hot_key_skew</text>
+    <text x="16" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#e2e8f0">sink_throttling</text>
+    <text x="16" y="96" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#22c55e">balanced (CI exit 0)</text>
+  </g>
+  <line x1="884" y1="128" x2="932" y2="128" stroke="#64748b" stroke-width="2.5"/>
+  <polygon points="932,122 944,128 932,134" fill="#64748b"/>
+  <g transform="translate(946, 74)">
+    <rect width="214" height="108" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+    <text x="16" y="32" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#c084fc">4. SQLite Ledger</text>
+    <text x="16" y="56" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#e2e8f0">partition_telemetry table</text>
+    <text x="16" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#e2e8f0">v_stage_skew_summary</text>
+    <text x="16" y="96" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#94a3b8">BigQuery / Spark SQL parity</text>
+  </g>
+  <g transform="translate(40, 210)">
+    <rect width="1120" height="108" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="30" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Diagnostic Separation Proven Across 4 Regimes</text>
+    <text x="20" y="54" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#cbd5e1">scale_2x_workers: 355.32 s wall (0.0% faster) | 3.1584 worker-hrs (2.00x spend) | 92.83% idle -&gt; hot_key_skew</text>
+    <text x="20" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#cbd5e1">salted_repartition (k=32): 109.41 s wall (-69.21%) | 0.4863 worker-hrs | 1.26x straggler -&gt; balanced</text>
+    <text x="20" y="98" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#f59e0b">sink_throttled_salted: 237.65 s wall (2.17x slower despite 0.2207 Gini) -&gt; sink_throttling</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="60%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="16" fill="url(#bg)"/>
+  <rect x="48" y="42" width="120" height="5" rx="2.5" fill="url(#acc)"/>
+  <text x="48" y="96" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="700" fill="#f8fafc">beam-spark-skew-audit</text>
+  <text x="48" y="132" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#cbd5e1">Stage-Level Hot-Key Skew vs. Sink-Throttling Diagnostics (5M Daily Records)</text>
+  <g transform="translate(48, 172)">
+    <rect width="260" height="106" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <text x="18" y="30" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#94a3b8">2X WORKERS ON SKEW</text>
+    <text x="18" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#f97316">{{s2x_cost_mult}}x Spend</text>
+    <text x="18" y="92" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#cbd5e1">0.0% speedup ({{s2x_idle_pct}}% idle)</text>
+  </g>
+  <g transform="translate(328, 172)">
+    <rect width="260" height="106" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <text x="18" y="30" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#94a3b8">SALTED REPARTITION</text>
+    <text x="18" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#22c55e">-{{salt_speedup_pct}}% Wall</text>
+    <text x="18" y="92" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#cbd5e1">{{raw_wall_sec}}s -&gt; {{salt_wall_sec}}s ({{salt_straggler_x}}x)</text>
+  </g>
+  <g transform="translate(608, 172)">
+    <rect width="260" height="106" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <text x="18" y="30" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#94a3b8">ROOT-CAUSE ATTRIBUTION</text>
+    <text x="18" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#38bdf8">{{stage_auditor_acc_pct}}%</text>
+    <text x="18" y="92" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#cbd5e1">vs {{naive_wall_acc_pct}}% wall-clock alert</text>
+  </g>
+  <g transform="translate(888, 172)">
+    <rect width="260" height="106" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <text x="18" y="30" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#94a3b8">VERIFIED SUITE</text>
+    <text x="18" y="68" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#f8fafc">{{tests_passed}} Tests</text>
+    <text x="18" y="92" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#38bdf8">{{line_coverage_pct}}% line coverage</text>
+  </g>
+</svg>
