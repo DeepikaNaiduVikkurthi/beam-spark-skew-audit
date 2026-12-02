@@ -20,7 +20,7 @@ class PipelineConfig:
     num_partitions: int = 64
     base_workers: int = 16
     hot_key_share: float = 0.42
-    salt_factor: int = 16
+    salt_factor: int = 32
     sink_quota_rows_per_sec: int = 35_000
 
 
@@ -123,7 +123,7 @@ def load_policy(path: str | Path) -> StagePolicy:
                 num_partitions=int(pipe_raw.get("num_partitions", 64)),
                 base_workers=int(pipe_raw.get("base_workers", 16)),
                 hot_key_share=float(pipe_raw.get("hot_key_share", 0.42)),
-                salt_factor=int(pipe_raw.get("salt_factor", 16)),
+                salt_factor=int(pipe_raw.get("salt_factor", 32)),
                 sink_quota_rows_per_sec=int(pipe_raw.get("sink_quota_rows_per_sec", 35_000)),
             ),
             gates=GateConfig(

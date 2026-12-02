@@ -5,7 +5,7 @@
     "num_partitions": 64,
     "base_workers": 16,
     "hot_key_share": 0.42,
-    "salt_factor": 16,
+    "salt_factor": 32,
     "sink_quota_rows_per_sec": 35000
   },
   "gates": {
