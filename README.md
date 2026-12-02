@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/deepikanaiduv/beam-spark-skew-audit/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/deepikanaiduv/beam-spark-skew-audit/ci.yml?branch=main&label=CI&style=flat-square" alt="CI" /></a>
+  
+  [![CI](https://github.com/DeepikaNaiduVikkurthi/beam-spark-skew-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/DeepikaNaiduVikkurthi/beam-spark-skew-audit/actions/workflows/ci.yml)
   <img src="https://img.shields.io/badge/tests-80%20passing-16a34a?style=flat-square" alt="Tests" />
   <img src="https://img.shields.io/badge/coverage-97.09%25-2563eb?style=flat-square" alt="Coverage" />
   <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12-3776ab?style=flat-square" alt="Python" />
